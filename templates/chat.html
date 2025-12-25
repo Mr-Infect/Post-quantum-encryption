@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCQ Messenger - Quantum-Resistant Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="quantum-icon">🔐</span>
+                    PCQ Messenger
+                </h1>
+                <div class="header-info">
+                    <div class="encryption-badge" id="encryptionBadge">
+                        <span class="badge-icon">🛡️</span>
+                        <span id="encryptionMode">Hybrid</span>
+                    </div>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Users Online</h2>
+                    <span class="user-count" id="userCount">0</span>
+                </div>
+                <div class="user-list" id="userList">
+                    <!-- Users will be populated here -->
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="user-avatar">{{ username[0].upper() }}</div>
+                        <div class="user-info">
+                            <div class="user-name">{{ username }}</div>
+                            <div class="user-status">Online</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <div class="messages-container" id="messagesContainer">
+                    <div class="welcome-message">
+                        <h2>Welcome to PCQ Messenger</h2>
+                        <p>Your messages are protected with quantum-resistant encryption</p>
+                        <div class="security-features">
+                            <div class="feature">
+                                <span class="feature-icon">🔒</span>
+                                <span>Kyber-512 PQ Encryption</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">⚡</span>
+                                <span>Real-time Communication</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">🌐</span>
+                                <span>Cross-Network Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-input-container">
+                    <div class="encryption-selector">
+                        <select id="encryptionModeSelect" class="mode-select">
+                            <option value="hybrid">🛡️ Hybrid (Classical + PQ)</option>
+                            <option value="pq">🔐 Post-Quantum Only</option>
+                            <option value="classical">🔑 Classical Only</option>
+                        </select>
+                    </div>
+                    <form id="messageForm" class="message-form">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            class="message-input" 
+                            placeholder="Type your message..."
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="send-button">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const username = "{{ username }}";
+        const serverUrl = "{{ server_url }}";
+    </script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
